@@ -1,21 +1,4 @@
--- Preview Markdown files from Rex's File browser in leaf on Shift+Enter.
-
-local markdown_media_types = {
-  ["text/markdown"] = true,
-  ["text/x-markdown"] = true,
-}
-
-local function is_markdown(entry)
-  local media_type = entry.mime or ""
-  if media_type == "inode/directory" then return false end
-  if markdown_media_types[media_type] then return true end
-  local name = (entry.name or ""):lower()
-  return name:match("%.md$") ~= nil
-    or name:match("%.markdown$") ~= nil
-    or name:match("%.mdx$") ~= nil
-    or name:match("%.mkd$") ~= nil
-    or name:match("%.mdown$") ~= nil
-end
+-- Open files from Rex's File browser in leaf on Shift+Enter.
 
 rex.bind("shift+enter", function(context)
   if not context.block_id then return false end
@@ -30,7 +13,7 @@ rex.bind("shift+enter", function(context)
   local selection = browser:selected()
   local entry = selection and selection.items and selection.items[1]
   if not entry or (entry.kind ~= "file" and entry.kind ~= "link") then return false end
-  if not is_markdown(entry) then return false end
+  if entry.mime == "inode/directory" then return false end
 
   local size = browser:size()
   local width = size.columns * (size.cell_width_px or 10)
