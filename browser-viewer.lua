@@ -1,4 +1,4 @@
--- Open files from Rex's File browser in leaf on Shift+Enter.
+-- Open files from Rex's File browser in leaf (https://github.com/DeepanshuMishraa/leaf) on Shift+Enter.
 
 rex.bind("shift+enter", function(context)
   if not context.block_id then return false end
